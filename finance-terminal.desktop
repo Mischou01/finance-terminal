@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Finance Terminal
+GenericName=Market Dashboard
+Comment=Sectors drawn to scale, screeners, earnings and watchlists
+Exec=/path/to/finance/app.sh
+Icon=/path/to/finance/assets/icon.svg
+Terminal=false
+Categories=Office;Finance;
+Keywords=stocks;market;etf;sector;screener;earnings;
+StartupNotify=true
+StartupWMClass=org.gnome.Epiphany.WebApp_financeterminal

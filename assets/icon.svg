@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="52" fill="#0f1720"/>
+  <!-- the mosaic, drawn the way the app draws it: area is weight, fill is direction -->
+  <g stroke="#0f1720" stroke-width="5">
+    <rect x="34"  y="52"  width="104" height="152" fill="#2e6f5e"/>
+    <rect x="138" y="52"  width="60"  height="86"  fill="#245c56"/>
+    <rect x="198" y="52"  width="24"  height="86"  fill="#8f3f43"/>
+    <rect x="138" y="138" width="42"  height="66"  fill="#a04a4c"/>
+    <rect x="180" y="138" width="42"  height="38"  fill="#3d3040"/>
+    <rect x="180" y="176" width="42"  height="28"  fill="#7d3a40"/>
+  </g>
+  <rect x="34" y="52" width="104" height="152" fill="none" stroke="#e8a33d" stroke-width="5"/>
+</svg>

@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Instrument-panel palette: a cool slate ground (not tinted near-black), amber
+   reserved exclusively for chrome and focus, and a teal/coral diverging pair for
+   performance. Keeping the accent off the red-green axis means chrome can never be
+   misread as a price move. */
+@theme {
+  --color-ground: #0f1720;
+  --color-panel: #16202c;
+  --color-panel-2: #1c2836;
+  --color-rule: #243244;
+  --color-ink: #e6edf5;
+  --color-ink-2: #94a8bd;
+  --color-ink-3: #5d7086;
+  --color-up: #3dd68c;
+  --color-down: #f2615c;
+  --color-brass: #e8a33d;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius: 3px;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background: var(--color-ground);
+}
+
+/* Standard properties: Firefox does not implement ::-webkit-scrollbar, and an
+   unstyled scrollbar gutter renders light against this palette. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a3a4d transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numeric columns are mono for column alignment, which is a legibility
+   requirement in a price table rather than a stylistic flourish. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 1px;
+}
+
+/* Text fields already show focus through the caret and their own brass underline;
+   the global ring on top of that reads as an error state. */
+input:focus-visible {
+  outline: none;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a3a4d; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #3a4d63; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+
+/* An actionable row states it: the pointer changes, the surface lifts, and a brass
+   edge appears on the leading cell. Without this the symbols read as plain text and
+   nobody discovers they open anything. */
+tbody tr.group td:first-child {
+  box-shadow: inset 0 0 0 0 var(--color-brass);
+  transition: box-shadow 90ms ease-out;
+}
+tbody tr.group:hover td:first-child,
+tbody tr.group:focus-visible td:first-child {
+  box-shadow: inset 2px 0 0 0 var(--color-brass);
+}
+tbody tr.group:focus-visible {
+  outline: none;
+}
+
+/* Panels sit just above the ground rather than being outlined boxes. */
+.panel {
+  background: color-mix(in oklab, var(--color-panel) 55%, var(--color-ground));
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-panel) 25%,
+    var(--color-panel-2) 37%,
+    var(--color-panel) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.3s ease-in-out infinite;
+  border-radius: 2px;
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+/* A streamed price that moved: a brief tint in its direction, then nothing. */
+@keyframes flash-up {
+  from { background: color-mix(in srgb, var(--color-up) 32%, transparent); }
+}
+@keyframes flash-down {
+  from { background: color-mix(in srgb, var(--color-down) 32%, transparent); }
+}
+.flash-up { animation: flash-up 0.9s ease-out; }
+.flash-down { animation: flash-down 0.9s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .flash-up, .flash-down { animation: none; }
+}

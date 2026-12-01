@@ -1,0 +1,31 @@
+[project]
+name = "finance-terminal"
+version = "0.1.0"
+description = "Self-hosted market dashboard: sector explorer, trackers, screeners"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "curl-cffi>=0.7",
+    "yfinance>=1.3.0",
+    "websockets>=13.0",
+    "pandas>=2.2",
+    "httpx>=0.28",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "pytest-asyncio>=0.24", "anyio>=4.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: hits real network (deselected by default)"]
+addopts = "-m 'not live'"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
